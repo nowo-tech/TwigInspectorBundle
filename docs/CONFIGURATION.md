@@ -11,6 +11,7 @@
   - [6. When Uninstalling the Bundle](#6-when-uninstalling-the-bundle)
 - [Routes Configuration](#routes-configuration)
 - [All configuration options (reference)](#all-configuration-options-reference)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Best Practices](#best-practices)
 - [Troubleshooting](#troubleshooting)
   - [`Unrecognized option "inject_on_sub_requests"` (or other keys) under `nowo_twig_inspector`](#unrecognized-option-inject_on_sub_requests-or-other-keys-under-nowo_twig_inspector)
@@ -148,6 +149,27 @@ when@test:
 | `overlay_compact` | bool | `false` | Use compact tooltip style |
 | `reduced_motion` | bool | `false` | Respect reduced motion (accessibility) |
 | `keyboard_shortcut` | string | `'Ctrl+Shift+T'` | Shortcut to toggle inspector (empty = disabled) |
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+Twig Inspector is a **development tool**: the extension refuses to load outside the `dev` and `test` environments
+(`DevEnvironments::assertAllowed()`), it hangs off the Web Profiler, and it must work without a database. Its options
+tune what the inspector injects into the rendered HTML and how the profiler overlay looks; none is a value a host would
+put in `.env` (no endpoint, credential, retention, timeout or sender), and a production settings screen could never use
+them.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `cookie_name` | string | `twig_inspector_is_active` | no | yes | the switch that turns the inspector on per browser (dev/test-only gate, read when the services are built) |
+| `enabled_extensions`, `excluded_templates`, `excluded_blocks`, `excluded_templates_regex`, `excluded_templates_prefixes`, `excluded_blocks_regex` | list | `['.html.twig']`, `[]`, … | no | yes | which templates and blocks get HTML comments injected (development wiring of the Twig extension) |
+| `inject_on_sub_requests`, `max_injection_depth` | bool / int (≥ 0) | `false` / `0` | no | yes | how deep the injection goes (development wiring of the Twig extension) |
+| `enable_metrics` | bool | `true` | no | yes | whether the data collector records metrics (development wiring) |
+| `overlay_theme`, `overlay_compact`, `reduced_motion`, `keyboard_shortcut` | enum / bool / bool / string | `light` / `false` / `false` / `Ctrl+Shift+T` | no | yes | presentation of the dev overlay |
+
+The bundle owns no secret, stores nothing and makes no outbound request.
 
 ## Best Practices
 
