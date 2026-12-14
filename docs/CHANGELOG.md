@@ -72,6 +72,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable (this
+  is a dev/test-only tool that refuses to load elsewhere and works without a database; its options are injection
+  wiring and overlay presentation), so the bundle has no settings port and no `runtime_settings` option. No code change.
+
 ## [1.4.2] - 2026-12-13
 
 ### Changed
