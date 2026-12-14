@@ -16,12 +16,12 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "jsdom": "^31.0.1",
-    "sass": "^1.108.2",
+    "jsdom": "^31.2.0",
+    "sass": "^1.109.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "author": "Héctor Franco Aceituno <hectorfranco@nowo.tech>",
