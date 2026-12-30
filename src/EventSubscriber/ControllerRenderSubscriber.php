@@ -65,8 +65,7 @@ final class ControllerRenderSubscriber implements EventSubscriberInterface, Rese
     public function onController(ControllerEvent $event): void
     {
         $request = $event->getRequest();
-        $master  = $this->mainOrMasterProvider->getMainOrMasterRequest();
-        $master ??= $request;
+        $master  = $this->mainOrMasterProvider->getMainOrMasterRequest() ?? $request;
 
         $entries   = $this->controllersByMasterRequest[$master] ?? [];
         $entries[] = [
