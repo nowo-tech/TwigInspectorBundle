@@ -410,10 +410,11 @@ jobs:
           composer update symfony/* --with-all-dependencies --no-interaction --prefer-dist --no-progress
 
       - name: Run tests with coverage
+        # `shell: bash` adds pipefail: without it a test failure is hidden by the pipe into tee.
+        shell: bash
         run: |
           echo "🧪 Running tests with coverage..."
           rm -rf .phpunit.cache
-          # bash runs with -eo pipefail: a PHPUnit failure still fails the step through tee
           composer test-coverage | tee coverage-php.txt
           echo "✅ All tests passed successfully"
 
@@ -461,6 +462,8 @@ jobs:
 
       # Thresholds live in vitest.config.ts (lines/statements/functions 100%): Vitest exits non-zero below them (REQ-TEST-003)
       - name: Vitest with coverage thresholds
+        # `shell: bash` adds pipefail: without it a test failure is hidden by the pipe into tee.
+        shell: bash
         run: pnpm run test:coverage | tee coverage-ts.txt
 
       - name: TS coverage summary (REQ-TEST-009)
